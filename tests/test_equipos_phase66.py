@@ -78,8 +78,8 @@ class TestApprovedRewordings:
         assert "Colores de Wikipedia" in TABS
 
     def test_man_lore(self):
-        assert "El único club activo sin título — el más joven de la liga.'" in TABS
-        assert "fanaticada" not in TABS[TABS.index("const TEAM_LORE"):TABS.index("const TOWN_LORE")].split("man:")[1].split("gua:")[0]
+        # Manatí dejó de ser un club activo (traslado a Fajardo para 2027).
+        assert "El único club activo sin título" not in TABS
 
     def test_san_town_lore(self):
         assert "negros libres" not in TABS
