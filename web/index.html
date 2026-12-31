@@ -54,8 +54,8 @@
 <!-- PHASE_69: Inter and Oswald are self-hosted (fonts/, SIL OFL 1.1; @font-face lives in css/main.css).
      Preloaded here so the CSS-then-font waterfall does not show a swap. crossorigin is required for font preloads. -->
 <link rel="preload" href="fonts/inter-latin-opsz-normal-5.3.0.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/big-shoulders-latin-wght-normal-6.0.2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/main.css?v=5268c1300f46">
+<link rel="preload" href="fonts/oswald-latin-wght-normal-5.3.0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css?v=ec2711771923">
 </head>
 <body>
 <a class="skip" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');if(m){m.focus({preventScroll:true});m.scrollIntoView();}">Saltar al contenido</a>
@@ -157,7 +157,7 @@
       </section>
       <section class="hubblock" aria-labelledby="hubNextH">
         <h2 class="big" id="hubNextH">Lo próximo</h2>
-        <p class="lede">Cuándo arranca la temporada y las fechas anunciadas.</p>
+        <p class="lede">Cuándo se espera que arranque la temporada y qué fechas vienen. Lo confirmado y lo estimado van marcados aparte.</p>
         <div id="calCount"></div>
         <div id="calNext"></div>
       </section>
@@ -586,7 +586,7 @@
       <li><a href="https://es.wikipedia.org/wiki/Santurce_(San_Juan)" lang="es" target="_blank" rel="noopener">Santurce (San Juan)</a></li>
     </ul>
     <p><strong>Otras fuentes.</strong> Las reseñas de jugadores, las estadísticas por temporada, las tablas históricas y los boxscores vienen de archivos de bsnpr.com conservados por el Internet Archive (Wayback Machine). También usamos estadísticas, titulares resumidos y alineaciones de la app y de los datos oficiales de la liga, y notas de la prensa puertorriqueña y otras fuentes públicas, citadas donde aparecen en el sitio. Los titulares son solo títulos; el texto de los artículos es de sus medios. Las estadísticas son hechos; los datos pueden tener errores (ver <a href="#archivo/calidad">Calidad de datos</a>).</p>
-    <p><strong>Tipografías.</strong> Este sitio usa las tipografías <strong>Inter</strong> (© The Inter Project Authors) y <strong>Big Shoulders</strong> (© The Big Shoulders Project Authors), con licencia <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License, versión 1.1</a>. Se sirven desde este mismo sitio. Textos de las licencias: <a href="fonts/OFL-Inter.txt" target="_blank" rel="noopener">Inter</a> · <a href="fonts/OFL-BigShoulders.txt" target="_blank" rel="noopener">Big Shoulders</a>.</p>
+    <p><strong>Tipografías.</strong> Este sitio usa las tipografías <strong>Inter</strong> (© The Inter Project Authors) y <strong>Oswald</strong> (© The Oswald Project Authors), con licencia <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License, versión 1.1</a>. Se sirven desde este mismo sitio. Textos de las licencias: <a href="fonts/OFL-Inter.txt" target="_blank" rel="noopener">Inter</a> · <a href="fonts/OFL-Oswald.txt" target="_blank" rel="noopener">Oswald</a>.</p>
     <p><strong>Marca e íconos.</strong> El logotipo y los íconos de El Archivo son creación de bennizpr.</p>
     <p><strong>Nombres y marcas.</strong> Los nombres de la liga, los equipos y las personas se usan solo para identificarlos y pertenecen a sus dueños. Este es un proyecto independiente y no tiene vínculo oficial con ellos.</p>
     <p><strong>Correcciones.</strong> ¿Falta un crédito o hay algo mal atribuido? Escríbenos a <a href="mailto:benniz.8008@gmail.com">benniz.8008@gmail.com</a>.</p>
@@ -614,12 +614,12 @@
 </div><!-- /.shell -->
 
 <div class="bottombar" id="bottombar" role="tablist" aria-label="Navegación principal"></div>
-<script src="js/data.js?v=5ff63d6235f9"></script>
+<script src="js/data.js?v=616df22fbbf8"></script>
 <script src="js/helpers.js?v=23e8f8dd1ca4"></script>
-<script src="js/player.js?v=9b3b745a5d95"></script>
+<script src="js/player.js?v=802468c3bff0"></script>
 <script src="js/data-quality.js?v=2143eba8a282"></script>
 <script src="js/games.js?v=8e6c043dc0b1"></script>
-<script src="js/tabs.js?v=180319638ba6"></script>
+<script src="js/tabs.js?v=6c808c4de619"></script>
 <script src="js/init.js?v=aa7f1a7ac4e8"></script>
 <script>
 
@@ -794,8 +794,8 @@
     c.regEnd=c.regEnd.replace('June','de junio').replace('July','de julio');
     c.po=c.po.replace('July','de julio');
   });
-  NEXT_SEASON.headline='La temporada 2027 abre el 20 de marzo.';
-  NEXT_SEASON.body='La liga anunció la fecha el 30 de septiembre de 2026.';
+  NEXT_SEASON.headline='Las fechas de 2027 todavía no se han anunciado.';
+  NEXT_SEASON.body='Las últimas tres temporadas abrieron el 3 de abril, el 22 de marzo y el 21 de marzo, así que finales de marzo es el patrón que hay que esperar. La junta suele fijar fechas en el receso, y el formato de tres refuerzos se ha revisado cada noviembre. La liga femenina, el BSNF, abre su temporada 2026-27 el 12 de septiembre de 2026.';
 
   const CH_ES={
     'Official site':'Sitio oficial','YouTube':'YouTube','Instagram':'Instagram','TikTok':'TikTok',

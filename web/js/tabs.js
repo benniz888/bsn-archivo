@@ -229,8 +229,8 @@ const CALENDAR=[
   note:"Season closed 30 August."}
 ];
 const NEXT_SEASON={
-  headline:"The 2027 season opens on 20 March.",
-  body:"The league announced the date on 30 September 2026."
+  headline:"The 2027 dates have not been announced yet.",
+  body:"The last three seasons opened on 3 April, 22 March and 21 March, so late March is the pattern to expect. The board normally settles dates in the off-season, and the third-import format has been reviewed each November. The women's league, the BSNF, opens its 2026–27 season on 12 September 2026."
 };
 
 /* Milestones, each carrying how much it can be trusted. 'confirmado'
@@ -240,9 +240,16 @@ const NEXT_SEASON={
    without labelling them is how an archive starts inventing facts. */
 const CAL_MILESTONES=[
   {d:'2026-09-12', k:'confirmado', t:'Arranca el BSNF 2026-27',
-   b:'La liga femenina abre temporada.'},
-  {d:'2027-03-20', k:'confirmado', t:'Apertura del BSN 2027',
-   b:'Anunciada por la liga el 30 de septiembre de 2026. La temporada mantiene 34 juegos por equipo.'}
+   b:'La liga femenina abre temporada. Es la próxima fecha anunciada del baloncesto '
+    +'puertorriqueño, y la única de esta lista que no depende de un patrón.'},
+  {d:null, m:'Noviembre de 2026', k:'patrón', t:'Revisión del formato de refuerzos',
+   b:'La regla de importados se ha revisado cada noviembre, incluida la de tres por club '
+    +'que entró en 2025. No hay fecha anunciada para esta.'},
+  {d:null, m:'Receso 2026-27', k:'patrón', t:'La junta fija las fechas de 2027',
+   b:'Las fechas suelen salir en el receso, no con mucha antelación.'},
+  {d:'2027-03-21', k:'proyectado', t:'Apertura estimada del BSN 2027',
+   b:'Estimado por este archivo, no anunciado por la liga. Las últimas tres temporadas '
+    +'abrieron el 21 de marzo, el 22 de marzo y el 3 de abril.'}
 ];
 
 /* The recurring shape of a BSN year, stated as a range because that is
@@ -335,6 +342,7 @@ const VENUE_NOTES = {
 const TEAM_LORE = {
   bay:'Cinco títulos seguidos, 1971–1975 — la dinastía más larga de la liga. El juego de 1969 contra Río Piedras reunió 17.621 personas, récord de asistencia del BSN.',
   que:'Raymond Dalmau y Neftalí Rivera, el «Dynamic Duo» de 1966–69, encendieron la dinastía de los 70 (4 títulos). Dalmau tiene la cancha nombrada en su honor.',
+  man:'El único club activo sin título — el más joven de la liga.',
   gua:'Mario «Quijote» Morales, 4× MVP y campeón de anotación en 1980, tiene la cancha del club nombrada en su honor.',
   pon:'Juan «Pachín» Vicéns, 4× MVP, tiene el auditorio del club nombrado en su honor — «el Coliseo de Ponce» para la fanaticada.',
   sge:'Conocido como «La Cuna» — y, para su fanaticada, «el hogar del monstruo anaranjado».',
@@ -599,9 +607,7 @@ const CREST_ICONS={
 };
 function crestSVG(k,w,h){
   const f=F[k]; if(!f) return '';
-  /* Cada copia necesita su propio id: url(#id) resuelve al primero del documento,
-     y si ese vive en una vista oculta el degradado no se pinta. */
-  const id='cg'+k+w+'_'+(crestSVG.n=(crestSVG.n||0)+1);
+  const id='cg'+k+w;
   /* Owner-reported bug (live screenshot, all 12 active teams), round 1: the
      icon paths in CREST_ICONS were drawn at full shield scale (hat-to-legs
      on the cowboy spans ~y9-100 of the 130-tall viewBox) and rendered with
@@ -1424,19 +1430,6 @@ function todayISO(){
    Inicio keeps exactly one h1 like every other panel -- see the
    redesign-v2 PHASE_9 report, item A5). */
 function buildHero(){
-  /* Three "barajitas" under the hero. The figures are original drawings of invented players (web/img/art);
-     every caption is computed from data already on the page. */
-  const barajitas=()=>{
-    let y=null; for(let i=YEARS.length-1;i>=0;i--){ if(champOf[YEARS[i]]){ y=YEARS[i]; break; } }
-    const n=(typeof PALL!=='undefined'&&PALL&&PALL.length)?PALL.length:((typeof PINDEX!=='undefined'&&PINDEX)?PINDEX.length:0);
-    const no=(typeof puzzleNo==='function')?puzzleNo():null;
-    const card=(art,big,small,go)=>`<button type="button" class="baraja" onclick="${go}"><img src="img/art/${art}.svg" alt="" width="200" height="300"><span class="baraja-pie"><b>${esc(String(big))}</b><span>${esc(small)}</span></span></button>`;
-    return '<div class="barajas">'
-      +(y?card('tirador',y,'Campeón: '+F[champOf[y]].name.split(' de ')[0],'showSeason('+y+')'):'')
-      +card('armador',n?n.toLocaleString('es-PR'):'—','Jugadores',"showView('jugadores','buscar')")
-      +card('gancho',no!=null?'#'+no:'—','La Cuadrícula',"showView('juega','cuadricula')")
-      +'</div>';
-  };
   const t=todayISO();
   const since=daysBetween(SEASON_STATE.lastGame,t);
   const until=daysBetween(t,SEASON_STATE.nextEstimate);
@@ -1448,7 +1441,7 @@ function buildHero(){
     p='El BSN corre de finales de marzo a agosto. Los otros siete meses no hay marcador que mirar — hay '+YEARS.length+' temporadas que revisar. Para eso es esto.';
   } else {
     n=since; u='días desde el último juego'; h='Debería estar rodando';
-    p='La fecha anunciada de apertura ya pasó; el archivo se actualizará.';
+    p='La fecha estimada de apertura ya pasó y la liga no ha anunciado la real.';
   }
   const d=new Date();
   const eye = (DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear()).toUpperCase();
@@ -1458,9 +1451,9 @@ function buildHero(){
     <div class="ed-eye">BSN · ${esc(eye)}</div>
     <h1 class="hero-headline">${YEARS.length} temporadas <span class="hero-headline-full">de baloncesto puertorriqueño,</span> documentadas</h1>
     <p class="hero-dek">Campeones, jugadores y récords desde 1930, con las fuentes y los huecos a la vista.</p>
-    <p class="hero-status">${esc(h)} <span class="dim">· Apertura: ${esc(fmtLongDate(SEASON_STATE.nextEstimate))} · ${esc(SEASON_STATE.nextLabel)}</span></p>
+    <p class="hero-status">${esc(h)} <span class="dim">· Apertura estimada: ${esc(fmtLongDate(SEASON_STATE.nextEstimate))} · ${esc(SEASON_STATE.nextLabel)}</span></p>
     <div id="hubPrimer"></div>
-  </div>${barajitas()}`;
+  </div>`;
   if(typeof buildPrimer==='function') buildPrimer();   /* PHASE_64: the primer link is the hero's last line */
 }
 
@@ -1728,7 +1721,8 @@ function buildCalendar(){
   const sinceLast=daysBetween(SEASON_STATE.lastGame,today);
 
   /* PHASE_64: the 3-stat strip is gone (the hero already shows the days to the estimated opening and since the last game); the note stays. */
-  $('#calCount').innerHTML=`<p class="note">La liga anunció la apertura de 2027 para el 20 de marzo.</p>`;
+  $('#calCount').innerHTML=`<p class="note">La apertura de 2027 es un estimado de este archivo. La liga no ha
+    anunciado fechas.</p>`;
 
   /* PHASE_12 (owner-approved, redesign-v2): .milestone/.mbadge treatment (item 6) -- one
      real row per real CAL_MILESTONES entry (4 today, not the mockup's own hardcoded
@@ -2183,13 +2177,13 @@ function showTeam(k){
   let venueLine='';
   if(v){
     const [vn,vcap,vnick,vopened]=v;
-    venueLine=`${esc(vn)}${vnick?' — «'+esc(vnick)+'»':''} · ${vcap?`<span title="Capacidad aproximada — varía por fuente y renovación">~${vcap.toLocaleString('es-PR')}</span>`:'<span class="nodata">capacidad sin dato</span>'}${vopened?' · desde '+vopened:''}`;
+    venueLine=`${esc(vn)}${vnick?' — «'+esc(vnick)+'»':''} · <span title="Capacidad aproximada — varía por fuente y renovación">~${vcap.toLocaleString('es-PR')}</span>${vopened?' · desde '+vopened:''}`;
   }
   const venueNote=VENUE_NOTES[k];
   /* Top rival — reuses rivalKeys/opp computed above, never a second,
      possibly-divergent count. */
   const rivalLine = topRival
-    ? `Mayor rival: ${crest(topRival,16,19)} ${esc(F[topRival].name)} — ${opp[topRival][0]+opp[topRival][1]} ${opp[topRival][0]+opp[topRival][1]===1?'final':'finales'} (${opp[topRival][0]}-${opp[topRival][1]})`
+    ? `Mayor rival: ${crest(topRival,16,19)} ${esc(F[topRival].name)} — ${opp[topRival][0]+opp[topRival][1]} finales (${opp[topRival][0]}-${opp[topRival][1]})`
     : '';
   /* One line of team lore — TEAM_LORE if sourced, else a true, always-
      available line derived live from the same F data the rest of the
@@ -2570,17 +2564,11 @@ function playerTabKeydown(e){
    club context) falls back to the real --line token, not a guess. */
 function buildPlayerHead(opts){
   const host=$('#playerHead'); if(!host) return;
-  /* PHASE_74: the portrait is a barajita front. The figure is a drawing, labelled as one, with no number:
-     the archive does not invent a jersey. Pose follows the listed position. A real photo in img/player wins. */
-  const pos=String(opts.pos||'').toUpperCase();
-  const pose=/^(C\b|CENTRO|PIVOT|PÍVOT)/.test(pos)?'gancho':(/^(PG|SG|G\b|ARMADOR|ESCOLTA|BASE)/.test(pos)?'armador':(pos?'tirador':['tirador','armador','gancho'][String(opts.name).length%3]));
-  const foto=USE_IMAGES?imgTry(PLAYER_DIR+slug(opts.name),PLAYER_EXT,'',opts.name):'';
-  const card=`<figure class="pcarta"><span class="pcarta-campo"><img class="pcarta-fig" src="img/art/${pose}_sn.svg" alt="" width="200" height="300">${foto}</span><figcaption><b aria-hidden="true">${esc(playerInitials(opts.name))}</b><span>Dibujo, no es foto</span></figcaption></figure>`;
-  host.innerHTML=`<div class="phero-head" style="--pc:${opts.c1||'#6b7688'}">
-    ${card}
+  host.innerHTML=`<div class="phero-head" style="--pc:${opts.c1||'var(--line)'}">
+    ${opts.portraitHtml||''}
     <div class="phero-head-body">
       ${opts.eyebrow?`<div class="ed-eye">${esc(opts.eyebrow)}</div>`:''}
-      <h1${String(opts.name).length>22?' class="largo"':''}>${esc(opts.name)}</h1>
+      <h1>${esc(opts.name)}</h1>
       ${opts.meta?`<div class="phero-sub">${esc(opts.meta)}</div>`:''}
     </div>
     ${opts.actionHtml?`<div class="phero-head-action">${opts.actionHtml}</div>`:''}
@@ -2724,12 +2712,13 @@ function showPlayer(name,id,season){
   const fh=$('#playerFuentes');
   if(!p){
     if(id!=null){ renderArchiveCard(name,id,host); return; }  /* 5D.3c — archive-only player */
-    buildPlayerHead({name,eyebrow:'',meta:'',c1:null});
+    buildPlayerHead({name,eyebrow:'',meta:'',portraitHtml:'',c1:null});
     host.innerHTML='<p class="note">No aparece en el índice.</p>';
     if(fh) fh.innerHTML='';
     revealNode(host); return;
   }
   const c1=p.clubs.size?F[Array.from(p.clubs)[0]].c1:'var(--azul)';
+  const c2=p.clubs.size?F[Array.from(p.clubs)[0]].c2:'var(--blanco)';
   const missing=[];
   if(p.pts==null)missing.push('puntos de carrera');
   if(p.reb==null)missing.push('rebotes');
@@ -2762,8 +2751,9 @@ function showPlayer(name,id,season){
 
   buildPlayerHead({
     eyebrow:'Jugador destacado — ficha curada del archivo',
-    name:p.name, c1, pos:p.pos,
+    name:p.name, c1,
     meta:[p.pos,p.years].filter(Boolean).join(' · ')||'posición y años sin registrar',
+    portraitHtml:portrait(p.name,c1,c2,72,88,p.pos),
     /* PHASE_21 item 2: relocated here from the Ficha panel -- a real action,
        level with the name, not a 4th field buried at the bottom of a
        narrower column. */
@@ -2781,7 +2771,7 @@ function showPlayer(name,id,season){
       ${bigN!=null?`<div class="phero-stat" style="margin-bottom:var(--sp-2_5)"><span class="ed-stat">${bigN}</span>
         <span class="phero-spark" id="playerSpark" style="color:${c1}"></span></div>
         <div class="phero-statl" style="margin-bottom:var(--sp-3)">${esc(bigL)}</div>`:''}
-      <div class="strip">${stripAll.map(s=>`<div${String(s.n).indexOf('—')===0?' class="na"':''}><div class="n">${s.n}</div><div class="l">${esc(s.l)}</div></div>`).join('')}</div>
+      <div class="strip">${stripAll.map(s=>`<div><div class="n">${s.n}</div><div class="l">${esc(s.l)}</div></div>`).join('')}</div>
     </div>
     <div class="rp-panel rp-context">
       <div class="ed-eye">Ficha</div>
@@ -3038,21 +3028,6 @@ async function loadPlayerExtra(name,idHint,season){
     const fichaHost=$('#playerArchiveFicha');
     if(fichaHost) fichaHost.innerHTML=`<div class="ed-eye">Ficha</div>`
       +`<p class="note" style="margin-top:0">${esc(archiveFichaParagraph(car,nConf,nDisp,allLo,allHi,b,dobDisputed))}</p>`;
-  }
-
-  /* PHASE_74: career as scorebook columns, one per season from first to last. Rows already excluded from
-     the totals are excluded here too; a season with no usable figure is drawn as a hatched gap. */
-  if(allLo!=null){
-    const by={}; car.forEach((c,i)=>{ if(fl[i]||dfl[i]||c.points==null||!c.season) return; by[c.season]=(by[c.season]||0)+c.points; });
-    const seasons=[]; for(let y=allLo;y<=allHi;y++) seasons.push(y);
-    const top=Math.max.apply(null,Object.values(by).concat(0));
-    const panel=p?document.querySelector('#playerDetail .rp-stats'):$('#playerArchiveStats');
-    if(panel && top>0){
-      const best=seasons.find(y=>by[y]===top);
-      panel.insertAdjacentHTML('beforeend',`<div class="carrera"><h3>Puntos por temporada</h3>
-        <div class="carrera-cols" role="img" aria-label="Puntos por temporada, ${allLo} a ${allHi}. Máximo: ${top} en ${best}.">${seasons.map(y=>by[y]==null?'<i class="na"></i>':`<i${y===best?' class="top"':''} style="height:${Math.max(3,by[y]/top*100).toFixed(1)}%"></i>`).join('')}</div>
-        <div class="carrera-eje"><span>${allLo}</span><span>Máximo: ${top.toLocaleString('es-PR')} en ${best}</span><span>${allHi}</span></div></div>`);
-    }
   }
 
   /* jugador05.asp scouting note (2005–06), where the archive has one -- curated
@@ -7123,7 +7098,7 @@ const FINALS_BY_YEAR={
 const OWNERS=[
   ['bay','Eric «Duars» Pérez y Carlos Arroyo','Compraron la franquicia en diciembre de 2024 a Yadier Molina, que la había adquirido en octubre de 2020. Ganaron el título en su primera temporada.'],
   ['san','Noah Assad, Jonathan Miranda y Bad Bunny','El club volvió al BSN en abril de 2021; Bad Bunny se sumó al grupo dueño ese mismo mes.'],
-  ['faj','David Pilger','Compró la franquicia a Ozuna en noviembre de 2026, ya aprobado su traslado de Manatí a Fajardo.'],
+  ['man','Ozuna','Compró a los Brujos de Guayama en octubre de 2022 y los mudó a Manatí como los Osos.'],
   ['cag','John Herrero','Empujó la regla de los tres refuerzos a toda la liga tras ganar con tres en 2024.'],
   ['agu','Wilson López','']
 ];

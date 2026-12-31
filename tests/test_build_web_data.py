@@ -68,9 +68,7 @@ class TestBuild:
         assert "2020" in bay["titles"] and "2023" in bay["finals_lost"]
         # defunct franchise carries an end year, active carries null
         man = next(f for f in fr if f["app_key"] == "man")
-        assert man["status"] == "defunct" and man["end"] == 2026
-        faj = next(f for f in fr if f["app_key"] == "faj")
-        assert faj["status"] == "active" and faj["end"] is None
+        assert man["status"] == "active" and man["end"] is None
         guy = next(f for f in fr if f["app_key"] == "guy")
         assert guy["status"] == "defunct" and isinstance(guy["end"], int)
 
