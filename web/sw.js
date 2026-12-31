@@ -5,7 +5,7 @@
  * Two caches. Install precaches only the small, fixed-name brand files (the
  * header mark, icons, manifest — PRECACHE below); everything else is cached on
  * its own first successful request instead:
- *   bsn-shell-v4 : the HTML document, plus web/css/*.css, web/js/*.js, the
+ *   bsn-shell-v3 : the HTML document, plus web/css/*.css, web/js/*.js, the
  *                  brand files and the self-hosted fonts
  *   bsn-data  : the per-entity JSON under data/
  *
@@ -30,7 +30,7 @@
 
 // Bump the suffix whenever the shell's markup changes shape: activate() drops every cache not in
 // KEEP, so a bump evicts a stale cached document that would otherwise show the old header offline.
-const SHELL = 'bsn-shell-v4';
+const SHELL = 'bsn-shell-v3';
 const DATA = 'bsn-data';
 const KEEP = [SHELL, DATA];
 
@@ -43,14 +43,8 @@ const PRECACHE = [
   'img/brand/icon_192.png',
   'img/brand/icon_512.png',
   'img/brand/icon_maskable_512.png',
-  'img/art/tirador.svg',
-  'img/art/armador.svg',
-  'img/art/gancho.svg',
-  'img/art/tirador_sn.svg',
-  'img/art/armador_sn.svg',
-  'img/art/gancho_sn.svg',
   'fonts/inter-latin-opsz-normal-5.3.0.woff2',
-  'fonts/big-shoulders-latin-wght-normal-6.0.2.woff2',
+  'fonts/oswald-latin-wght-normal-5.3.0.woff2',
 ];
 
 self.addEventListener('install', (e) => {

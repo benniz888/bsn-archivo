@@ -20,7 +20,7 @@ SW = (WEB / "sw.js").read_text(encoding="utf-8")
 TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".webmanifest", ".svg", ".txt", ".xml"}
 PAGES = ["privacidad", "terminos", "accesibilidad", "creditos"]
 INTER = "inter-latin-opsz-normal-5.3.0.woff2"
-OSWALD = "big-shoulders-latin-wght-normal-6.0.2.woff2"
+OSWALD = "oswald-latin-wght-normal-5.3.0.woff2"
 
 
 def _section(sid):
@@ -58,18 +58,18 @@ def test_font_and_licence_files_exist():
         assert f.is_file(), name
         assert f.read_bytes()[:4] == magic, f"{name} is not woff2"
     assert 72_000 <= (WEB / "fonts" / INTER).stat().st_size <= 74_000
-    assert (WEB / "fonts" / OSWALD).stat().st_size <= 60_000
-    for lic in ("OFL-Inter.txt", "OFL-BigShoulders.txt"):
+    assert 28_000 <= (WEB / "fonts" / OSWALD).stat().st_size <= 29_000
+    for lic in ("OFL-Inter.txt", "OFL-Oswald.txt"):
         t = (WEB / "fonts" / lic).read_text(encoding="utf-8")
         assert "SIL OPEN FONT LICENSE" in t.upper(), lic
     assert "Inter Project Authors" in (WEB / "fonts" / "OFL-Inter.txt").read_text(encoding="utf-8")
-    assert "Big Shoulders Project Authors" in (WEB / "fonts" / "OFL-BigShoulders.txt").read_text(encoding="utf-8")
+    assert "Oswald Project Authors" in (WEB / "fonts" / "OFL-Oswald.txt").read_text(encoding="utf-8")
 
 
 def test_two_font_face_rules_swap_no_italic():
     faces = re.findall(r"@font-face\{[^}]*\}", CSS)
     assert len(faces) == 2, faces
-    assert {re.search(r"font-family:'([\w ]+)'", f).group(1) for f in faces} == {"Inter", "Big Shoulders"}
+    assert {re.search(r"font-family:'(\w+)'", f).group(1) for f in faces} == {"Inter", "Oswald"}
     for f in faces:
         assert "font-display:swap" in f
         assert "font-style:normal" in f
@@ -86,7 +86,7 @@ def test_preloads_match_font_face_files_and_carry_crossorigin():
 
 
 def test_service_worker_shell_v3_precaches_fonts_and_routes_them():
-    assert "const SHELL = 'bsn-shell-v4'" in SW
+    assert "const SHELL = 'bsn-shell-v3'" in SW
     assert "bsn-shell-v2" not in SW.split("const SHELL")[1].split("\n")[0]
     precache = SW.split("const PRECACHE = [")[1].split("];")[0]
     assert INTER in precache and OSWALD in precache
@@ -125,12 +125,12 @@ def test_footer_legal_nav_and_links():
     foot = _footer()
     nav = re.search(r'<nav class="footlegal" aria-label="Información legal">(.*?)</nav>', foot, re.S)
     assert nav, "footer legal nav missing"
-    hrefs = re.findall(r'href="#([\w ]+)"', nav.group(1))
+    hrefs = re.findall(r'href="#(\w+)"', nav.group(1))
     assert hrefs == PAGES
     labels = re.findall(r">([^<]+)</a>", nav.group(1))
     assert labels == ["Privacidad", "Términos", "Accesibilidad", "Créditos"]
-    ids = set(re.findall(r'<section id="([\w ]+)"', HTML))
-    for h in re.findall(r'href="#([\w ]+)"', HTML):
+    ids = set(re.findall(r'<section id="(\w+)"', HTML))
+    for h in re.findall(r'href="#(\w+)"', HTML):
         assert h in ids or h in {"main"}, f"#{h} does not resolve to a section"
 
 
@@ -196,7 +196,7 @@ def test_creditos_wikipedia_attribution_and_changes_sentence():
     assert "https://es.wikipedia.org/" in sec and "https://en.wikipedia.org/" in sec
     assert "Marca e íconos. El logotipo y los íconos de El Archivo son creación de bennizpr." in t
     assert "RealGM" not in t and "latinbasket" not in t.lower()
-    assert "fonts/OFL-Inter.txt" in sec and "fonts/OFL-BigShoulders.txt" in sec
+    assert "fonts/OFL-Inter.txt" in sec and "fonts/OFL-Oswald.txt" in sec
 
 
 def test_wikipedia_article_links_exist_in_the_repo_sources():

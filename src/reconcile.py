@@ -66,13 +66,13 @@ FRANCHISES: dict[str, tuple[str, str, str, str]] = {
     "indios_mayaguez": ("Indios de Mayaguez", "Mayaguez", "1956", "active"),
     "leones_ponce": ("Leones de Ponce", "Ponce", "1946", "active"),
     "mets_guaynabo": ("Mets de Guaynabo", "Guaynabo", "1935", "active"),
-    "osos_manati": ("Osos de Manati", "Manati", "2023", "defunct 2026"),
+    "osos_manati": ("Osos de Manati", "Manati", "2023", "active"),
     "piratas_quebradillas": ("Piratas de Quebradillas", "Quebradillas", "1926", "active"),
     "vaqueros_bayamon": ("Vaqueros de Bayamon", "Bayamon", "1930", "active"),
     "atenienses_manati": ("Atenienses de Manati", "Manati", "2014", "relocated 2017 -> Fajardo"),
     "avancinos_villalba": ("Avancinos de Villalba", "Villalba", "1996", "defunct 1998"),
     "cardenales_rio_piedras": ("Cardenales de Rio Piedras", "Rio Piedras", "1940", "defunct 1985"),
-    "cariduros_fajardo": ("Cariduros de Fajardo", "Fajardo", "1973", "active"),
+    "cariduros_fajardo": ("Cariduros de Fajardo", "Fajardo", "1973", "defunct 2023"),
     "conquistadores_aguada": ("Conquistadores de Aguada", "Aguada", "1994", "defunct 1998"),
     "gallitos_isabela": ("Gallitos de Isabela", "Isabela", "1969", "defunct 2005"),
     # Two distinct Humacao franchises (D-045): the 2005-19 chain is
@@ -137,11 +137,6 @@ FRANCHISE_EVENTS: list[tuple] = [
      "away from Humacao (Isabela, then Guayama, ~2019). This is the 2005-19 Humacao "
      "franchise — NOT the same as the 2021 'Grises de Humacao' expansion below.",
      "wikipedia:Caciques_de_Humacao + owner 2026-09-09"),
-    ("relocated_renamed", "2027", "osos_manati", "cariduros_fajardo", "verified",
-     "La junta del BSN aprobó el traslado de la franquicia de Manatí a Fajardo "
-     "(octubre 2026) y su venta a David Pilger (noviembre 2026). Juega como "
-     "Cariduros desde 2027.",
-     "elnuevodia.com + elvocero.com (deportes) + owner 2026-12-30"),
     ("renamed", "2024", "grises_humacao", "criollos_caguas", "verified",
      "The 'Grises de Humacao' that became Criollos de Caguas is a NEW 2021 expansion "
      "franchise (Wikipedia: explicitly 'a new franchise', not a continuation). Played "

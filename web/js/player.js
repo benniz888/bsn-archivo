@@ -207,7 +207,7 @@ function renderPlayerIndex(){
   buildTable($('#playerIndex'),[
     {label:'Jugador',wide:true,subs:[1,2,3],render:v=>`<button class="cellbtn" onclick="showPlayer(${JSON.stringify(v).replace(/"/g,'&quot;')})">${esc(v)}</button>`},
     {label:'Pos',muted:true,phone:'sub'},{label:'Años',muted:true,phone:'sub'},{label:'Clubes',muted:true,phone:'sub'},
-    {label:'Pts',num:true,fmt:true},{label:'Reb',num:true,fmt:true},{label:'Ast',num:true,fmt:true},{label:'PJ',num:true,fmt:true},
+    {label:'Pts',num:true},{label:'Reb',num:true},{label:'Ast',num:true},{label:'PJ',num:true},
     {label:'Fuentes',num:true}
   ],rows,{file:'jugadores_bsn',sort:4,dir:-1,pageSize:25});
 }
@@ -257,8 +257,9 @@ function renderArchiveCard(name,id,host){
     ? (r.first_season===r.last_season?''+r.first_season:r.first_season+'–'+r.last_season) : '';
   buildPlayerHead({
     eyebrow:'Del índice del archivo — no es ficha curada',
-    name, c1:null, pos:r.position,
-    meta:[r.position,span].filter(Boolean).join(' · ')||'posición y años sin registrar'
+    name, c1:null,
+    meta:[r.position,span].filter(Boolean).join(' · ')||'posición y años sin registrar',
+    portraitHtml:portrait(name,null,null,72,88,r.position)
   });
   host.innerHTML=`<div class="presumen">
     <div class="rp-panel rp-info" id="playerInfo"></div>

@@ -53,7 +53,7 @@ const F = {
        won:[2012],ru:[]},
   agu:{name:"Santeros de Aguada",abbr:"AGU",city:"Aguada",founded:1992,active:1,c1:"#0C4DA2",c2:"#F0A81E",colorSrc:"approx",
        won:[2019],ru:[]},
-  man:{name:"Osos de Manatí",abbr:"MAN",city:"Manatí",founded:2023,active:0,end:2026,c1:"#7A4A22",c2:"#E4C07A",colorSrc:"approx",
+  man:{name:"Osos de Manatí",abbr:"MAN",city:"Manatí",founded:2014,active:1,c1:"#7A4A22",c2:"#E4C07A",colorSrc:"approx",
        art:"oso",
        won:[],ru:[2024]},
 
@@ -88,7 +88,7 @@ const F = {
   coa:{name:"Maratonistas de Coamo",abbr:"COA",city:"Coamo",founded:1985,active:0,end:2015,c1:"#2A6F97",c2:"#F2C14E",colorSrc:"approx",
        art:"maratonista",
        won:[],ru:[2004]},
-  faj:{name:"Cariduros de Fajardo",abbr:"FAJ",city:"Fajardo",founded:1973,active:1,c1:"#7A1F3D",c2:"#E8D6A8",colorSrc:"approx",won:[],ru:[]},
+  faj:{name:"Cariduros de Fajardo",abbr:"FAJ",city:"Fajardo",founded:1973,active:0,end:2023,c1:"#7A1F3D",c2:"#E8D6A8",colorSrc:"approx",won:[],ru:[]},
   hum:{name:"Grises de Humacao",abbr:"HUM",city:"Humacao",founded:2005,active:0,end:2023,c1:"#5C6670",c2:"#D6DCE2",colorSrc:"approx",won:[],ru:[],
        note:"Sold in 2023 and rebranded as the Criollos de Caguas."},
   ate:{name:"Atenienses de Manatí",abbr:"ATE",city:"Manatí",founded:2014,active:0,end:2017,c1:"#3B5E3C",c2:"#E4D9B8",colorSrc:"approx",won:[],ru:[],
@@ -380,7 +380,6 @@ const VENUES = {
   pon:['Auditorio Pachín Vicéns',11000,'Coliseo de Ponce',1972],
   gua:['Coliseo Mario «Quijote» Morales',5500,null,1983],
   man:['Coliseo Juan Aubín Cruz',8000,null,null],
-  faj:['Coliseo Tomás Dones',null,null,null],
   que:['Coliseo Raymond Dalmau',5500,'La Guarida del Pirata',2008],
   agu:['Coliseo Ismael «Chavalillo» Delgado',7500,null,2010],
   bay:['Coliseo Rubén Rodríguez',12000,'El Rancho Vaquero',1988]
@@ -398,8 +397,8 @@ const FIVE_2026 = [
 const SEASON_STATE = {
   lastGame:'2026-08-23',
   champ:'bay', title:18,
-  nextEstimate:'2027-03-20',
-  nextLabel:'fecha anunciada por la liga'
+  nextEstimate:'2027-03-21',
+  nextLabel:'estimado — la liga no ha anunciado la fecha'
 };
 
 /* Players verified from 2026 finals coverage. Kept separate from
